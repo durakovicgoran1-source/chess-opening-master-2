@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<link rel="manifest" href="manifest.json">
+<title>Chess Opening Master 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172033;--muted:#aab6cc;--accent:#60a5fa;--light:#f0d9b5;--dark:#b58863}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8fafc;font:16px system-ui,Arial,sans-serif}
+header{padding:18px 16px;background:#172554}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#cbd5e1;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px;display:grid;gap:14px}.panel{background:var(--panel);border:1px solid #334155;border-radius:16px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+select,button,input{font:inherit;border-radius:10px;border:1px solid #475569;padding:11px;background:#0f172a;color:white}
+button{background:#1d4ed8;border:0;font-weight:650;cursor:pointer}button.secondary{background:#334155}button:disabled{opacity:.45}
+#board{display:grid;grid-template-columns:repeat(8,1fr);width:min(94vw,520px);margin:12px auto;border:3px solid #475569;border-radius:5px;overflow:hidden;touch-action:manipulation}
+.square{aspect-ratio:1;display:grid;place-items:center;position:relative;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(27px,8vw,52px);padding:0;border:0;border-radius:0;color:#111}
+.light{background:var(--light)}.dark{background:var(--dark)}.whitepiece{color:#fff;text-shadow:0 1px 2px #111,1px 1px 2px #111}.blackpiece{color:#151515;text-shadow:0 1px 1px #eee}
+.square.selected{outline:4px solid #facc15;outline-offset:-4px}.square.target:after{content:"";width:23%;height:23%;border-radius:50%;background:#166534aa;position:absolute}
+.small{font-size:13px;color:var(--muted)}.status{font-weight:700}.explain{line-height:1.5;min-height:58px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#1e3a8a;color:#dbeafe;font-size:12px}
+ul{padding-left:20px;color:#dbe4f2}li{margin:5px 0}.moves{line-height:1.7;overflow-wrap:anywhere}.moves b{color:#93c5fd}
+@media(min-width:720px){main{grid-template-columns:1.1fr .9fr}.full{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><h1>♟ Chess Opening Master 2.0</h1><p>Šahovska akademija · lekcije za bele i crne</p></header>
+<main>
+<section class="panel">
+ <div class="row"><label style="flex:2">Izaberi otvaranje<select id="opening"></select></label><label>Strana<select id="color"><option value="both">Obe strane</option><option value="white">Bele</option><option value="black">Crne</option></select></label></div>
+ <p class="small" id="category"></p>
+ <div id="board" aria-label="Šahovska tabla"></div>
+ <div class="row"><button class="secondary" id="back">← Nazad</button><button id="next">Sledeći potez →</button><button class="secondary" id="reset">Ponovi</button></div>
+ <p class="status" id="status">Učitavanje šahovske biblioteke…</p>
+ <p class="small" id="hint">Izaberi otvaranje, pa prati objašnjenja.</p>
+</section>
+<section class="panel">
+ <span class="tag">LEKCIJA</span><h2 id="title" style="margin:10px 0 4px">Otvaranje</h2>
+ <p id="description" class="explain"></p>
+ <h3>Ideja otvaranja</h3><p id="idea" class="explain"></p>
+ <h3>Varijanta i potezi</h3><div id="moves" class="moves small"></div>
+ <h3>Šta treba da zapamtiš</h3><ul id="tips"></ul>
+ <p class="small">Ova verzija vodi kroz proverene početne linije. Nije zamena za punu šahovsku bazu svih mogućih partija niti za Stockfish analizu.</p>
+</section>
+<section class="panel full">
+ <h3>Biblioteka otvaranja</h3>
+ <p class="small">Početna zbirka glavnih sistema. Svako otvaranje ima jednu ili više reprezentativnih lekcija; baza se može proširivati novim varijantama.</p>
+ <input id="search" placeholder="Pretraži otvaranja…" style="width:100%">
+ <div id="catalog"></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="app.js"></script>
+</body></html>\n<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));}</script>\n
